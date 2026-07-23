@@ -437,15 +437,103 @@ function SharedInfra() {
             distributed — each OEM pays less, and site utilisation climbs. The station becomes more
             profitable for everyone as more bikes use it.
           </p>
-          <div className="rounded-2xl border border-lime/25 bg-cream/5 p-6">
-            <div className="text-lime text-sm font-semibold uppercase tracking-widest">
-              Denser networks, faster
+          <div className="space-y-3.5">
+            {[
+              {
+                title: "Denser networks, faster",
+                body: "Shared infrastructure lets more swap stations be deployed in high-demand corridors than any single OEM could justify alone — shorter rider travel time, higher daily swap frequency, better revenue for every partner.",
+              },
+              {
+                title: "Discounted rates for co-location partners",
+                body: "OEMs that co-locate at shared Yongeza sites receive discounted rental and energy rates. The more partners sharing infrastructure, the lower the fixed cost per OEM — and the higher the total revenue at each site.",
+              },
+              {
+                title: 'Different from "interoperability"',
+                body: "Interoperability is a technology claim — batteries that talk to each other. Yongeza's model is an infrastructure claim — a single physical site, professionally managed, serving multiple OEM fleets. Only one of them reduces your fixed cost base.",
+              },
+            ].map((c) => (
+              <div
+                key={c.title}
+                className="rounded-2xl border border-lime/20 bg-cream/5 p-6"
+              >
+                <h4 className="flex items-center gap-2.5 text-base font-semibold text-cream">
+                  <span className="h-2 w-2 rounded-full bg-lime" />
+                  {c.title}
+                </h4>
+                <p className="mt-2 text-sm leading-relaxed text-cream/75">{c.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-16 max-w-7xl px-6">
+        <div className="rounded-3xl border border-lime/15 bg-cream/[0.04] p-8 md:p-12">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h3 className="text-2xl font-semibold text-cream md:text-3xl">
+                The co-location advantage
+              </h3>
+              <p className="mt-2 text-sm text-cream/50">
+                Indicative figures based on current network operations. Actual results vary by
+                location and OEM fleet size.
+              </p>
+
+              <div className="mt-6 grid grid-cols-2 gap-3.5">
+                <div className="rounded-xl border border-cream/10 bg-cream/[0.04] p-5">
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-cream/55">
+                    Single-OEM site
+                  </div>
+                  <div className="mt-2 text-4xl font-bold text-cream">~40</div>
+                  <div className="mt-1 text-xs text-cream/60">avg daily swaps</div>
+                </div>
+                <div className="rounded-xl border border-lime/35 bg-lime/[0.14] p-5">
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-lime">
+                    Multi-OEM site
+                  </div>
+                  <div className="mt-2 text-4xl font-bold text-cream">90+</div>
+                  <div className="mt-1 text-xs text-cream/70">avg daily swaps</div>
+                </div>
+              </div>
+
+              <dl className="mt-6 divide-y divide-cream/10 border-y border-cream/10">
+                {[
+                  ["Fixed cost per OEM", "↓ 33–50%"],
+                  ["Revenue streams per site", "2–3×"],
+                  ["Site revenue uplift", "+40–60%"],
+                  ["OEM rental rate", "Discounted"],
+                ].map(([k, v]) => (
+                  <div key={k} className="flex items-center justify-between py-3 text-sm">
+                    <dt className="text-cream/70">{k}</dt>
+                    <dd className="font-semibold text-lime">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <p className="mt-5 text-xs leading-relaxed text-cream/55">
+                Infrastructure costs shared. Swap revenue earned independently. Each OEM's battery
+                data and rider relationships remain entirely theirs.
+              </p>
             </div>
-            <p className="mt-2 text-cream/85">
-              Shared infrastructure lets more swap stations be deployed in high-demand corridors
-              than any single OEM could justify alone — shorter rider travel time, higher daily
-              swap frequency, better revenue for every partner.
-            </p>
+
+            <div className="relative hidden lg:block">
+              <div className="aspect-square rounded-3xl border border-lime/20 bg-gradient-to-br from-lime/15 via-forest/40 to-forest-deep p-8">
+                <div className="flex h-full flex-col justify-between">
+                  <div className="grid grid-cols-3 gap-3">
+                    {Array.from({ length: 9 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className={`aspect-square rounded-lg border ${i % 4 === 0 ? "border-lime/60 bg-lime/25" : "border-cream/15 bg-cream/[0.05]"}`}
+                      />
+                    ))}
+                  </div>
+                  <div className="text-right">
+                    <div className="text-5xl font-bold text-lime">2×+</div>
+                    <div className="mt-1 text-sm text-cream/70">utilisation per site</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
