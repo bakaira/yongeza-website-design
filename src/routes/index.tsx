@@ -14,6 +14,8 @@ import {
   Menu,
 } from "lucide-react";
 import heroImg from "@/assets/hero-rider.jpg";
+import logoLight from "@/assets/yongeza-logo.webp.asset.json";
+import logoDark from "@/assets/yongeza-logo-dark.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -215,18 +217,10 @@ function Home() {
 }
 
 function Logo({ light = false }: { light?: boolean }) {
-  const stroke = light ? "var(--color-lime)" : "var(--color-forest-deep)";
-  const text = light ? "text-cream" : "text-forest-deep";
+  const src = light ? logoDark.url : logoLight.url;
   return (
-    <a href="#top" className="flex items-center gap-2.5">
-      <svg viewBox="0 0 40 40" className="h-9 w-9" fill="none" aria-hidden>
-        <g transform="translate(4,10)" stroke={stroke} strokeWidth="3.2" strokeLinecap="round">
-          <path d="M2 20 A15 15 0 0 1 32 20" />
-          <path d="M9 20 A8 8 0 0 1 25 20" />
-          <path d="M17 6 L17 20 L26 20" />
-        </g>
-      </svg>
-      <span className={`font-black tracking-tight text-lg ${text}`}>YONGEZA</span>
+    <a href="#top" className="flex items-center">
+      <img src={src} alt="Yongeza" className="h-10 w-auto" />
     </a>
   );
 }
