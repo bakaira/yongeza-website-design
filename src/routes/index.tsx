@@ -269,7 +269,7 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#E3EAE5] bg-white/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 sm:px-10">
+      <div className="mx-auto flex h-24 max-w-[1280px] items-center justify-between px-5 sm:h-28 sm:px-10">
         <Logo />
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
