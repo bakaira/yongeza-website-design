@@ -1,19 +1,37 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
 import {
-  Search,
-  FileText,
-  Users,
-  Zap,
   Activity,
   ArrowRight,
-  MapPin,
-  ShieldCheck,
-  LineChart,
-  Radio,
+  Building2,
+  CheckCircle2,
+  ChevronDown,
+  ExternalLink,
+  FileText,
+  Globe2,
+  Layers3,
   Leaf,
+  LineChart,
+  Linkedin,
+  MapPin,
   Menu,
+  Play,
+  Radio,
+  Search,
+  ShieldCheck,
+  Users,
+  X,
+  Zap,
 } from "lucide-react";
-import heroImg from "@/assets/hero-rider.jpg";
+
+import collinPhoto from "@/assets/collin-mugisha.jpg";
+import derrickPhoto from "@/assets/derrick-taremwa.jpg";
+import heroImg from "@/assets/hero-rider-design.jpg";
+import johnPhoto from "@/assets/john-wavamunno.jpg";
+import julianPhoto from "@/assets/julian-katembwe.jpg";
+import nelsonPhoto from "@/assets/nelson-tashobya.jpg";
+import stationRender from "@/assets/station-render.jpg";
+import stationSignage from "@/assets/station-signage.jpg";
 import logoLight from "@/assets/yongeza-logo.webp.asset.json";
 import logoDark from "@/assets/yongeza-logo-dark.png.asset.json";
 
@@ -39,14 +57,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const nav = [
-  { label: "Home", href: "#top" },
-  { label: "Our Impact", href: "#impact" },
-  { label: "News", href: "#news" },
-  { label: "Careers", href: "#careers" },
-  { label: "Contact Us", href: "#contact" },
-];
 
 const stats = [
   { value: "50", suffix: "+", label: "Active swap stations" },
@@ -92,13 +102,13 @@ const advantages = [
   {
     icon: MapPin,
     title: "Prime sites, pre-qualified",
-    body: "Every Yongeza site is evaluated for rider traffic, grid reliability, and lease terms before a single shilling is committed. You get a network that works from day one.",
+    body: "Every Yongeza site is evaluated for rider traffic, grid reliability, and lease terms before a single shilling is committed. You get a network that works from day one — not a lease negotiation that takes months.",
     pill: "50+ live sites validated",
   },
   {
     icon: ShieldCheck,
     title: "Industry-leading uptime",
-    body: "Uptime-first is a discipline inherited from telecoms infrastructure. Our NOC monitors every station in real time, with field techs dispatched same-day.",
+    body: "Uptime-first is a discipline inherited from telecoms infrastructure management. Our Network Operations Centre monitors every station in real time, with field technicians dispatched the same day.",
     pill: "95%+ uptime across the network",
   },
   {
@@ -108,7 +118,7 @@ const advantages = [
     pill: "Energy costs actively optimised",
   },
   {
-    icon: ShieldCheck,
+    icon: Building2,
     title: "Zero balance-sheet exposure",
     body: "Leases are signed by Yongeza. Station capex is ours to carry. You deploy batteries and grow swap revenue — without a single property liability on your books.",
     pill: "No deposits. No landlord liability.",
@@ -122,7 +132,7 @@ const advantages = [
   {
     icon: Radio,
     title: "Real-time operational data",
-    body: "Live NOC monitoring, swap-volume analytics, station-level performance, and battery-health tracking available through API. Decisions on data, not estimates.",
+    body: "Live NOC monitoring, swap-volume analytics, station-level performance, and battery-health tracking are available through API. Decisions on data, not estimates.",
     pill: "Every swap digitally recorded",
   },
 ];
@@ -166,158 +176,261 @@ const team = [
   {
     name: "Collin Mugisha",
     role: "CEO & Founder",
-    body: "Supply-chain expert with 25+ years, including leadership roles at leading telecom infrastructure and energy companies across Africa. MSc Procurement & Supply Chain; BSc Quantitative Economics.",
+    image: collinPhoto,
+    body: "Supply-chain expert with 25+ years of experience, including leadership roles at leading telecom infrastructure and energy companies across Africa. MSc Procurement & Supply Chain; BSc Quantitative Economics.",
   },
   {
     name: "Eng. Nelson Tashobya",
     role: "CCO & Co-Founder",
+    image: nelsonPhoto,
     body: "Telecom infrastructure and power-systems specialist with 13+ years, including MTN Uganda and Ericsson. MSc Telecommunications Engineering.",
   },
   {
     name: "Julian R. Katembwe",
     role: "Growth Director & Co-Founder",
+    image: julianPhoto,
     body: "Leads expansion and financial operations. Prior experience with Vivo Energy, KCB, and JP Morgan Chase. MSc Finance; BBA.",
   },
   {
     name: "Derrick Taremwa, CFA",
     role: "Investment Director & Co-Founder",
+    image: derrickPhoto,
     body: "Manages fundraising and investments. Also Investment Manager for Africa at ADA, specialising in microfinance and fintech. BSc Economics; CFA.",
   },
   {
     name: "John Wavamunno, ACCA",
     role: "CFO & Co-Founder",
+    image: johnPhoto,
     body: "Oversees finance and budgeting. Group FP&A Manager at Abacus Pharma; prior telecom infrastructure experience. ACCA; BSc Electrical & Electronics Engineering.",
   },
 ];
 
 const impact = [
-  { value: "1,260+", label: "tonnes CO₂ avoided annually at current scale", sub: "Growing with every new station" },
-  { value: "20%", label: "average income increase for riders vs petrol", sub: "Lower cost, less maintenance" },
-  { value: "30+", label: "direct jobs created across the station network", sub: "1–2 permanent positions per site" },
-  { value: "5", label: "UN SDGs directly supported by operations", sub: "SDG 7 · 8 · 9 · 11 · 13" },
+  {
+    value: "1,260",
+    suffix: "+",
+    label: "tonnes CO₂ avoided annually at current scale",
+    note: "Growing with every new station",
+  },
+  {
+    value: "20",
+    suffix: "%",
+    label: "average income increase for riders vs petrol",
+    note: "Lower cost, less maintenance",
+  },
+  {
+    value: "30",
+    suffix: "+",
+    label: "direct jobs created across the station network",
+    note: "1–2 permanent positions per site",
+  },
+  {
+    value: "5",
+    suffix: "",
+    label: "UN SDGs directly supported by operations",
+    note: "SDG 7 · 8 · 9 · 11 · 13",
+  },
 ];
 
 function Home() {
   return (
-    <div id="top" className="min-h-screen bg-background text-foreground">
+    <div id="top" className="min-h-screen bg-white text-ink">
       <Header />
-      <Hero />
-      <Stats />
-      <Partnership />
-      <SharedInfra />
-      <Advantages />
-      <Parallel />
-      <Values />
-      <Team />
-      <Impact />
-      <CTA />
+      <main>
+        <Hero />
+        <Partnership />
+        <SharedInfrastructure />
+        <Advantages />
+        <Parallel />
+        <Purpose />
+        <Network />
+        <Team />
+        <Impact />
+        <FinalCTA />
+      </main>
       <Footer />
     </div>
   );
 }
 
-function Logo({ light = false }: { light?: boolean }) {
-  const src = light ? logoDark.url : logoLight.url;
+function Logo({ inverse = false }: { inverse?: boolean }) {
+  const src = inverse ? logoDark.url : logoLight.url;
   return (
-    <a href="#top" className="flex items-center">
-      <img src={src} alt="Yongeza" className="h-10 w-auto" />
+    <a href="#top" aria-label="Yongeza home" className="inline-flex items-center">
+      <img src={src} alt="Yongeza" className="h-7 w-auto sm:h-8" />
     </a>
   );
 }
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-50 border-b border-[#E3EAE5] bg-white/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 sm:px-10">
         <Logo />
-        <nav className="hidden items-center gap-8 md:flex">
-          {nav.map((n) => (
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+          <div className="group relative">
             <a
-              key={n.label}
-              href={n.href}
-              className="text-sm font-medium text-foreground/80 transition hover:text-forest-deep"
+              href="#top"
+              className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-[14.5px] font-medium text-[#4A5751] transition hover:bg-[#EBF9E3] hover:text-ink"
             >
-              {n.label}
+              Home
+              <ChevronDown className="h-4 w-4 transition group-hover:rotate-180" />
             </a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-3">
+            <div className="invisible absolute left-0 top-[calc(100%+8px)] w-64 translate-y-1 rounded-xl border border-[#E3EAE5] bg-white p-2 opacity-0 shadow-[0_18px_48px_rgba(23,34,27,.14)] transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              {[
+                ["How it works", "#partnership"],
+                ["Multi-OEM model", "#colocation"],
+                ["Why partners choose us", "#benefits"],
+                ["The telecom parallel", "#analogy"],
+                ["Mission & values", "#purpose"],
+                ["Our network", "#network"],
+                ["Our team", "#team"],
+              ].map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#4A5751] transition hover:bg-[#EBF9E3] hover:text-eco"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <a
+            href="#impact"
+            className="rounded-full px-4 py-2 text-[14.5px] font-medium text-[#4A5751] transition hover:bg-[#EBF9E3] hover:text-ink"
+          >
+            Our Impact
+          </a>
+          <a
+            href="#team"
+            className="rounded-full px-4 py-2 text-[14.5px] font-medium text-[#4A5751] transition hover:bg-[#EBF9E3] hover:text-ink"
+          >
+            About Us
+          </a>
           <a
             href="#contact"
-            className="hidden rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-forest-deep transition hover:brightness-95 md:inline-flex"
+            className="rounded-full border border-[#C9D6CD] px-4 py-2 text-[14.5px] font-semibold text-eco transition hover:border-eco hover:bg-[#EBF9E3]"
+          >
+            Contact Us
+          </a>
+          <a
+            href="mailto:collin@yongezacapital.com"
+            className="ml-1 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-[#8FA424]"
           >
             Partner with us
           </a>
-          <button className="rounded-md p-2 md:hidden" aria-label="Menu">
-            <Menu className="h-5 w-5" />
-          </button>
-        </div>
+        </nav>
+
+        <button
+          type="button"
+          className="grid h-10 w-10 place-items-center rounded-full border border-[#E3EAE5] text-eco lg:hidden"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
+
+      {menuOpen && (
+        <nav
+          className="border-t border-[#E3EAE5] bg-white px-5 py-5 shadow-lg lg:hidden"
+          aria-label="Mobile navigation"
+        >
+          <div className="mx-auto grid max-w-[1200px] gap-1">
+            {[
+              ["Home", "#top"],
+              ["How it works", "#partnership"],
+              ["Multi-OEM model", "#colocation"],
+              ["Our network", "#network"],
+              ["Our team", "#team"],
+              ["Our impact", "#impact"],
+              ["Contact us", "#contact"],
+            ].map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                onClick={closeMenu}
+                className="rounded-lg px-3 py-3 text-sm font-medium text-[#4A5751] hover:bg-[#EBF9E3] hover:text-eco"
+              >
+                {label}
+              </a>
+            ))}
+            <a
+              href="mailto:collin@yongezacapital.com"
+              className="mt-2 inline-flex justify-center rounded-full bg-lime px-5 py-3 text-sm font-semibold text-ink"
+            >
+              Partner with us
+            </a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative flex min-h-[calc(100svh-72px)] items-center overflow-hidden lg:min-h-[88vh]">
       <div className="absolute inset-0">
         <img
           src={heroImg}
-          alt="Rider at a Yongeza battery swap station in Kampala"
-          className="h-full w-full object-cover"
-          width={1920}
-          height={1280}
+          alt="Boda rider at a Yongeza swap station in Nateete, Kampala"
+          className="h-full w-full object-cover object-[62%_center]"
+          width={1260}
+          height={720}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/90 via-forest-deep/70 to-forest-deep/20" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,28,16,.84)_0%,rgba(8,28,16,.54)_45%,rgba(8,28,16,.12)_100%)]" />
       </div>
-      <div className="relative mx-auto grid max-w-7xl gap-16 px-6 py-24 md:py-36 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <span className="eyebrow eyebrow-dot rounded-full border border-lime/40 bg-forest-deep/40 px-3.5 py-1.5 text-lime">
+
+      <div className="relative mx-auto flex w-full max-w-[1200px] flex-col px-5 py-16 sm:px-10 lg:py-20">
+        <div className="max-w-[690px]">
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[.1em] text-white backdrop-blur-md sm:text-xs">
+            <span className="hero-pulse h-2 w-2 rounded-full bg-lime" />
             E-mobility infrastructure · Uganda
           </span>
-          <h1 className="mt-6 text-5xl leading-[1.02] text-cream sm:text-6xl md:text-7xl">
+          <h1 className="mt-7 max-w-[16ch] text-[clamp(2.45rem,5.4vw,4.25rem)] font-bold leading-[1.04] tracking-[-.02em] text-white">
             Sell more bikes.
             <br />
             Make more swaps.
             <br />
             <span className="text-lime">Never be a landlord.</span>
           </h1>
-          <p className="mt-8 max-w-xl text-lg text-cream/85">
+          <p className="mt-6 max-w-[46ch] text-[clamp(1rem,1.5vw,1.18rem)] leading-[1.7] text-white/80">
             Yongeza manages swap-station infrastructure for electric two-wheeler OEMs and fleet
             operators across Uganda. We secure the sites, staff the stations, and handle every
             operational detail — so you can focus on deploying bikes and growing your network.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="#partnership"
-              className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-forest-deep transition hover:brightness-95"
-            >
-              How it works <ArrowRight className="h-4 w-4" />
-            </a>
-            <a
-              href="#impact"
-              className="inline-flex items-center rounded-full border border-cream/30 px-6 py-3.5 text-sm font-semibold text-cream transition hover:bg-cream/10"
-            >
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="#partnership" variant="primary">
+              How it works <ArrowRight className="h-[18px] w-[18px]" />
+            </ButtonLink>
+            <ButtonLink href="#impact" variant="outline">
               Our impact
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center rounded-full border border-cream/30 px-6 py-3.5 text-sm font-semibold text-cream transition hover:bg-cream/10"
-            >
+            </ButtonLink>
+            <ButtonLink href="#contact" variant="outline">
               Contact us
-            </a>
+            </ButtonLink>
           </div>
         </div>
-      </div>
-      <div className="relative z-10 mx-auto -mt-8 max-w-7xl px-6 pb-16">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-cream/15 bg-cream/10 backdrop-blur-md md:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="bg-forest-deep/70 p-6">
-              <div className="flex items-baseline gap-1 text-cream">
-                <span className="text-4xl font-black tracking-tight md:text-5xl">{s.value}</span>
-                <span className="text-lime text-sm font-semibold">{s.suffix}</span>
+
+        <div className="mt-10 grid overflow-hidden rounded-2xl border border-white/20 bg-white/15 backdrop-blur-xl sm:grid-cols-2 lg:absolute lg:bottom-[-4px] lg:right-10 lg:mt-0 lg:w-[420px]">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="border-b border-white/10 bg-[#0B2E16]/60 p-5 odd:border-r last:border-b-0 sm:[&:nth-child(3)]:border-b-0"
+            >
+              <div className="text-[2rem] font-bold leading-none tracking-tight text-white">
+                {stat.value}
+                <sup className="ml-1 text-base font-semibold text-lime">{stat.suffix}</sup>
               </div>
-              <div className="mt-1 text-xs uppercase tracking-wider text-cream/70">{s.label}</div>
+              <div className="mt-2 text-xs leading-snug text-white/60">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -326,213 +439,222 @@ function Hero() {
   );
 }
 
-function Stats() {
-  return null;
+function ButtonLink({
+  href,
+  variant,
+  children,
+}: {
+  href: string;
+  variant: "primary" | "outline" | "dark" | "ghost";
+  children: ReactNode;
+}) {
+  const styles = {
+    primary: "bg-lime text-ink hover:bg-[#8FA424] hover:shadow-[0_8px_28px_rgba(170,194,44,.34)]",
+    outline:
+      "border border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10",
+    dark: "bg-ink text-white hover:bg-[#26342b]",
+    ghost: "border border-ink/30 bg-transparent text-ink hover:border-ink hover:bg-ink/5",
+  };
+
+  return (
+    <a
+      href={href}
+      className={`inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition hover:-translate-y-px ${styles[variant]}`}
+    >
+      {children}
+    </a>
+  );
 }
 
-function Section({
-  id,
+function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[.13em] ${
+        dark ? "text-lime" : "text-eco"
+      }`}
+    >
+      <span className="h-[7px] w-[7px] rounded-full bg-lime" />
+      {children}
+    </span>
+  );
+}
+
+function SectionHeading({
   eyebrow,
   title,
   intro,
-  children,
-  tone = "cream",
+  dark = false,
 }: {
-  id?: string;
   eyebrow: string;
-  title: React.ReactNode;
+  title: ReactNode;
   intro?: string;
-  children: React.ReactNode;
-  tone?: "cream" | "white" | "forest";
+  dark?: boolean;
 }) {
-  const bg =
-    tone === "forest"
-      ? "bg-forest-deep text-cream"
-      : tone === "white"
-      ? "bg-card"
-      : "bg-background";
   return (
-    <section id={id} className={`${bg} py-24 md:py-32`}>
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="max-w-3xl">
-          <span className={`eyebrow eyebrow-dot ${tone === "forest" ? "text-lime" : ""}`}>
-            {eyebrow}
-          </span>
-          <h2 className="mt-4 text-4xl leading-tight md:text-5xl">{title}</h2>
-          {intro && (
-            <p
-              className={`mt-6 text-lg ${
-                tone === "forest" ? "text-cream/80" : "text-muted-foreground"
-              }`}
-            >
-              {intro}
-            </p>
-          )}
-        </div>
-        <div className="mt-14">{children}</div>
-      </div>
-    </section>
+    <div>
+      <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
+      <h2
+        className={`mt-[18px] max-w-[20ch] text-[clamp(1.9rem,3.6vw,2.75rem)] font-bold leading-[1.12] ${
+          dark ? "text-white" : "text-ink"
+        }`}
+      >
+        {title}
+      </h2>
+      {intro && (
+        <p
+          className={`mt-[18px] max-w-[60ch] text-[17px] leading-[1.75] ${
+            dark ? "text-white/65" : "text-[#4A5751]"
+          }`}
+        >
+          {intro}
+        </p>
+      )}
+    </div>
   );
 }
 
 function Partnership() {
   return (
-    <Section
-      id="partnership"
-      eyebrow="The partnership model"
-      title={
-        <>
-          Five things we do so{" "}
-          <span className="text-forest">you never have to</span>
-        </>
-      }
-      intro="From site identification to daily operations, Yongeza manages the entire physical infrastructure layer — letting you focus exclusively on deploying bikes and growing your network."
-    >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {partnership.map((p, i) => (
-          <div
-            key={p.title}
-            className="group relative flex flex-col rounded-2xl border border-border bg-card p-7 transition hover:border-forest/40 hover:shadow-[0_20px_60px_-30px_rgba(20,60,30,0.35)]"
-          >
-            <div className="flex items-start justify-between">
-              <div className="grid h-11 w-11 place-items-center rounded-lg bg-lime/25 text-forest-deep">
-                <p.icon className="h-5 w-5" />
-              </div>
-              <span className="text-xs font-bold tracking-widest text-muted-foreground/60">
-                {String(i + 1).padStart(2, "0")}
+    <section id="partnership" className="scroll-mt-20 px-5 py-16 sm:px-10 md:py-24">
+      <div className="mx-auto max-w-[1200px]">
+        <SectionHeading
+          eyebrow="The partnership model"
+          title={
+            <>
+              Five things we do so <span className="text-eco">you never have to</span>
+            </>
+          }
+          intro="From site identification to daily operations, Yongeza manages the entire physical infrastructure layer — letting you focus exclusively on deploying bikes and growing your network."
+        />
+
+        <div className="mt-12 grid gap-[18px] md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {partnership.map((item, index) => (
+            <article
+              key={item.title}
+              className="group relative rounded-[20px] border border-[#E3EAE5] bg-white px-7 py-8 transition duration-200 hover:-translate-y-1 hover:border-lime hover:shadow-[0_6px_22px_rgba(23,34,27,.09)]"
+            >
+              <span className="absolute right-7 top-6 text-sm font-bold text-[#C9D6CD]">
+                {String(index + 1).padStart(2, "0")}
               </span>
-            </div>
-            <h3 className="mt-6 text-xl font-bold text-foreground">{p.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-            <div className="mt-6 border-t border-dashed border-border pt-4 text-sm font-semibold text-forest">
-              {p.outcome}
-            </div>
-          </div>
-        ))}
+              <div className="grid h-[46px] w-[46px] place-items-center rounded-xl bg-[#EBF9E3] text-eco">
+                <item.icon className="h-[23px] w-[23px]" strokeWidth={1.7} />
+              </div>
+              <h3 className="mt-[18px] text-lg font-bold">{item.title}</h3>
+              <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#4A5751]">{item.body}</p>
+              <span className="mt-4 block border-t border-[#E3EAE5] pt-3 text-[13px] font-medium text-eco">
+                {item.outcome}
+              </span>
+            </article>
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
-function SharedInfra() {
+function SharedInfrastructure() {
+  const differences = [
+    {
+      title: "Denser networks, faster",
+      body: "Shared infrastructure lets more swap stations be deployed in high-demand corridors than any single OEM could justify alone — shorter rider travel time, higher daily swap frequency, better revenue for every partner.",
+    },
+    {
+      title: "Discounted rates for co-location partners",
+      body: "OEMs that co-locate at shared Yongeza sites receive discounted rental and energy rates. The more partners sharing infrastructure, the lower the fixed cost per OEM.",
+    },
+    {
+      title: 'Different from "interoperability"',
+      body: "Interoperability is a technology claim. Yongeza's model is an infrastructure claim — a single physical site, professionally managed, serving multiple OEM fleets.",
+    },
+  ];
+
   return (
-    <section className="bg-forest-deep py-24 text-cream md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <span className="eyebrow eyebrow-dot text-lime">Multi-OEM infrastructure</span>
-          <h2 className="mt-4 text-4xl leading-tight md:text-5xl">
-            Shared sites.
-            <br />
-            <span className="text-lime">Better economics for everyone.</span>
-          </h2>
-        </div>
-        <div className="space-y-6 text-lg text-cream/80 lg:col-span-7">
-          <p>
-            Yongeza operates shared swap-station infrastructure — purpose-built to serve multiple
-            OEMs at the same site. This isn't "interoperability." It's a fundamentally different
-            infrastructure model that changes the economics of every site.
-          </p>
-          <p>
-            When a site serves more than one OEM partner, fixed infrastructure costs are
-            distributed — each OEM pays less, and site utilisation climbs. The station becomes more
-            profitable for everyone as more bikes use it.
-          </p>
+    <section id="colocation" className="scroll-mt-20 bg-[#F2FFF7] px-5 py-16 sm:px-10 md:py-24">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <SectionHeading
+            eyebrow="Multi-OEM infrastructure"
+            title={
+              <>
+                Shared sites. <span className="text-eco">Better economics for everyone.</span>
+              </>
+            }
+            intro="Yongeza operates shared swap-station infrastructure — purpose-built to serve multiple OEMs at the same site. This isn't interoperability. It's a fundamentally different infrastructure model that changes the economics of every site."
+          />
+
           <div className="space-y-3.5">
-            {[
-              {
-                title: "Denser networks, faster",
-                body: "Shared infrastructure lets more swap stations be deployed in high-demand corridors than any single OEM could justify alone — shorter rider travel time, higher daily swap frequency, better revenue for every partner.",
-              },
-              {
-                title: "Discounted rates for co-location partners",
-                body: "OEMs that co-locate at shared Yongeza sites receive discounted rental and energy rates. The more partners sharing infrastructure, the lower the fixed cost per OEM — and the higher the total revenue at each site.",
-              },
-              {
-                title: 'Different from "interoperability"',
-                body: "Interoperability is a technology claim — batteries that talk to each other. Yongeza's model is an infrastructure claim — a single physical site, professionally managed, serving multiple OEM fleets. Only one of them reduces your fixed cost base.",
-              },
-            ].map((c) => (
-              <div
-                key={c.title}
-                className="rounded-2xl border border-lime/20 bg-cream/5 p-6"
+            {differences.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-xl border border-[#E3EAE5] bg-white px-6 py-5"
               >
-                <h4 className="flex items-center gap-2.5 text-base font-semibold text-cream">
-                  <span className="h-2 w-2 rounded-full bg-lime" />
-                  {c.title}
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed text-cream/75">{c.body}</p>
-              </div>
+                <h3 className="flex items-center gap-2.5 text-[15.5px] font-bold">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-lime" />
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-[1.65] text-[#4A5751]">{item.body}</p>
+              </article>
             ))}
           </div>
         </div>
-      </div>
 
-      <div className="mx-auto mt-16 max-w-7xl px-6">
-        <div className="rounded-3xl border border-lime/15 bg-cream/[0.04] p-8 md:p-12">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <div>
-              <h3 className="text-2xl font-semibold text-cream md:text-3xl">
-                The co-location advantage
-              </h3>
-              <p className="mt-2 text-sm text-cream/50">
+        <div className="mt-9 overflow-hidden rounded-[28px] bg-[#0E3F1E] text-white">
+          <div className="grid lg:grid-cols-[1.05fr_.95fr] lg:items-stretch">
+            <div className="p-7 sm:p-10">
+              <h3 className="text-2xl font-bold">The co-location advantage</h3>
+              <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-white/50">
                 Indicative figures based on current network operations. Actual results vary by
                 location and OEM fleet size.
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3.5">
-                <div className="rounded-xl border border-cream/10 bg-cream/[0.04] p-5">
-                  <div className="text-[11px] font-bold uppercase tracking-widest text-cream/55">
+                <div className="rounded-xl border border-white/10 bg-white/[.06] p-5">
+                  <div className="text-[11px] font-bold uppercase tracking-[.07em] text-white/55">
                     Single-OEM site
                   </div>
-                  <div className="mt-2 text-4xl font-bold text-cream">~40</div>
-                  <div className="mt-1 text-xs text-cream/60">avg daily swaps</div>
+                  <div className="mt-2 text-[2rem] font-bold">~40</div>
+                  <div className="text-xs text-white/50">avg daily swaps</div>
                 </div>
-                <div className="rounded-xl border border-lime/35 bg-lime/[0.14] p-5">
-                  <div className="text-[11px] font-bold uppercase tracking-widest text-lime">
+                <div className="rounded-xl border border-lime/35 bg-lime/[.14] p-5">
+                  <div className="text-[11px] font-bold uppercase tracking-[.07em] text-lime">
                     Multi-OEM site
                   </div>
-                  <div className="mt-2 text-4xl font-bold text-cream">90+</div>
-                  <div className="mt-1 text-xs text-cream/70">avg daily swaps</div>
+                  <div className="mt-2 text-[2rem] font-bold">90+</div>
+                  <div className="text-xs text-white/50">avg daily swaps</div>
                 </div>
               </div>
 
-              <dl className="mt-6 divide-y divide-cream/10 border-y border-cream/10">
+              <dl className="mt-6">
                 {[
                   ["Fixed cost per OEM", "↓ 33–50%"],
                   ["Revenue streams per site", "2–3×"],
                   ["Site revenue uplift", "+40–60%"],
                   ["OEM rental rate", "Discounted"],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex items-center justify-between py-3 text-sm">
-                    <dt className="text-cream/70">{k}</dt>
-                    <dd className="font-semibold text-lime">{v}</dd>
+                ].map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="flex items-center justify-between border-b border-white/10 py-3 text-[13.5px] last:border-0"
+                  >
+                    <dt className="text-white/60">{label}</dt>
+                    <dd className="font-semibold text-lime">{value}</dd>
                   </div>
                 ))}
               </dl>
-
-              <p className="mt-5 text-xs leading-relaxed text-cream/55">
+              <p className="mt-5 text-xs italic leading-relaxed text-white/40">
                 Infrastructure costs shared. Swap revenue earned independently. Each OEM's battery
                 data and rider relationships remain entirely theirs.
               </p>
             </div>
 
-            <div className="relative hidden lg:block">
-              <div className="aspect-square rounded-3xl border border-lime/20 bg-gradient-to-br from-lime/15 via-forest/40 to-forest-deep p-8">
-                <div className="flex h-full flex-col justify-between">
-                  <div className="grid grid-cols-3 gap-3">
-                    {Array.from({ length: 9 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className={`aspect-square rounded-lg border ${i % 4 === 0 ? "border-lime/60 bg-lime/25" : "border-cream/15 bg-cream/[0.05]"}`}
-                      />
-                    ))}
-                  </div>
-                  <div className="text-right">
-                    <div className="text-5xl font-bold text-lime">2×+</div>
-                    <div className="mt-1 text-sm text-cream/70">utilisation per site</div>
-                  </div>
-                </div>
-              </div>
+            <div className="min-h-[340px]">
+              <img
+                src={stationRender}
+                alt="Render of a Yongeza multi-bay swap station with solar canopy and charging racks"
+                className="h-full w-full object-cover"
+                width={1400}
+                height={1000}
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
@@ -543,197 +665,374 @@ function SharedInfra() {
 
 function Advantages() {
   return (
-    <Section
-      eyebrow="Why partners choose Yongeza"
-      title={<>The infrastructure edge, engineered in.</>}
-      intro="Six operational disciplines carried directly from telecoms into e-mobility."
-    >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {advantages.map((a) => (
-          <div
-            key={a.title}
-            className="rounded-2xl border border-border bg-card p-7 transition hover:border-forest/30"
-          >
-            <div className="grid h-11 w-11 place-items-center rounded-lg bg-forest-deep text-lime">
-              <a.icon className="h-5 w-5" />
-            </div>
-            <h3 className="mt-6 text-lg font-bold">{a.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{a.body}</p>
-            <div className="mt-5 inline-flex items-center rounded-full bg-lime/25 px-3 py-1 text-xs font-semibold text-forest-deep">
-              {a.pill}
-            </div>
-          </div>
-        ))}
+    <section id="benefits" className="scroll-mt-20 px-5 py-16 sm:px-10 md:py-24">
+      <div className="mx-auto max-w-[1200px]">
+        <SectionHeading
+          eyebrow="Why partners choose Yongeza"
+          title={
+            <>
+              Everything you need. <span className="text-eco">Nothing you don't.</span>
+            </>
+          }
+          intro="Whether you're an OEM deploying at scale or a fleet operator entering a new market, Yongeza removes the operational complexity that slows your growth and consumes your capital."
+        />
+
+        <div className="mt-12 grid gap-[18px] md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+          {advantages.map((item) => (
+            <article
+              key={item.title}
+              className="rounded-[20px] border border-[#E3EAE5] bg-[#F7FBF4] p-7 transition duration-200 hover:-translate-y-1 hover:border-lime hover:bg-white hover:shadow-[0_6px_22px_rgba(23,34,27,.09)]"
+            >
+              <div className="grid h-[46px] w-[46px] place-items-center rounded-xl bg-[#EBF9E3] text-eco">
+                <item.icon className="h-[23px] w-[23px]" strokeWidth={1.7} />
+              </div>
+              <h3 className="mt-[18px] text-[17px] font-bold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-[1.65] text-[#4A5751]">{item.body}</p>
+              <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#D5EFB7] bg-[#EBF9E3] px-3 py-1.5 text-xs font-semibold text-[#145A2B]">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                {item.pill}
+              </span>
+            </article>
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
 function Parallel() {
   return (
-    <Section
-      eyebrow="The structural parallel"
-      title={
-        <>
-          What neutral tower companies did for telecom,{" "}
-          <span className="text-forest">Yongeza does for e-mobility.</span>
-        </>
-      }
-      intro="When mobile telecoms launched in the 1990s, every operator built their own towers. A neutral tower company stepped in to own and manage all the infrastructure — and every operator gained the freedom to scale faster, free up capital, and focus entirely on serving customers."
-      tone="white"
-    >
-      <div className="overflow-hidden rounded-2xl border border-border">
-        <div className="grid grid-cols-2 border-b border-border bg-secondary/50 text-xs font-bold uppercase tracking-widest">
-          <div className="p-5 text-forest">Telecoms (1990s)</div>
-          <div className="p-5 text-forest">E-mobility (Today)</div>
-        </div>
-        {parallel.map(([a, b], i) => (
-          <div
-            key={a}
-            className={`grid grid-cols-2 ${
-              i < parallel.length - 1 ? "border-b border-border" : ""
-            }`}
-          >
-            <div className="p-5 text-muted-foreground">{a}</div>
-            <div className="p-5 font-semibold text-forest-deep">{b}</div>
+    <section id="analogy" className="scroll-mt-20 bg-[#F7FBF4] px-5 py-16 sm:px-10 md:py-24">
+      <div className="mx-auto max-w-[1200px] rounded-[28px] bg-[#0E3F1E] p-7 text-white sm:p-10 lg:p-14">
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14">
+          <div>
+            <Eyebrow dark>The structural parallel</Eyebrow>
+            <p className="mt-5 text-[clamp(1.15rem,1.9vw,1.45rem)] font-medium leading-[1.55]">
+              When mobile telecoms launched in the 1990s, every operator built their own towers. A
+              neutral tower company stepped in to own and manage all the infrastructure — and every
+              operator gained the freedom to scale faster.
+            </p>
+            <p className="mt-4 text-sm leading-[1.7] text-white/55">
+              The same structural opportunity exists in African e-mobility.{" "}
+              <span className="font-semibold text-lime">
+                Yongeza is building the infrastructure layer that every OEM needs — but none should
+                own.
+              </span>
+            </p>
           </div>
-        ))}
+
+          <div className="overflow-hidden rounded-xl border border-white/10">
+            <div className="grid grid-cols-2 bg-white/[.08] text-xs font-bold uppercase tracking-wider">
+              <div className="p-4 text-lime">Telecoms (1990s)</div>
+              <div className="p-4 text-lime">E-mobility (today)</div>
+            </div>
+            {parallel.map(([telecom, mobility]) => (
+              <div key={telecom} className="grid grid-cols-2 border-t border-white/10 text-sm">
+                <div className="p-4 text-white/55">{telecom}</div>
+                <div className="p-4 font-semibold text-white">{mobility}</div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
-function Values() {
+function Purpose() {
   return (
-    <Section
-      eyebrow="Our purpose"
-      title={<>Mission, vision & values</>}
-      tone="cream"
-    >
-      <div className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-5 space-y-8">
-          <div className="rounded-2xl bg-forest-deep p-8 text-cream">
-            <div className="text-lime text-xs font-bold uppercase tracking-widest">Mission</div>
-            <p className="mt-3 text-2xl font-bold leading-snug">
-              Accelerating Africa's electric-mobility revolution.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-8">
-            <div className="eyebrow eyebrow-dot">Vision</div>
-            <p className="mt-3 text-xl font-bold leading-snug text-forest-deep">
-              Unlock smart and sustainable mobility solutions to drive Africa into her empowered
-              future.
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground">
-              We're building Africa's sustainable mobility future — one swap, one ride, one
-              community at a time.
-            </p>
-          </div>
-        </div>
-        <div className="grid gap-4 lg:col-span-7">
-          {values.map((v) => (
-            <div
-              key={v.n}
-              className="flex items-start gap-5 rounded-xl border border-border bg-card p-6"
-            >
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-lime text-forest-deep font-black">
-                {v.n}
+    <section id="purpose" className="scroll-mt-20 bg-[#0E3F1E] px-5 py-16 sm:px-10 md:py-24">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <SectionHeading eyebrow="Our purpose" title="Mission, vision & values" dark />
+            <div className="mt-10 space-y-7">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-[.13em] text-lime">
+                  Mission
+                </div>
+                <p className="mt-2 text-[clamp(1.2rem,1.9vw,1.45rem)] font-semibold leading-[1.4] text-white">
+                  Accelerating Africa's electric-mobility revolution.
+                </p>
               </div>
               <div>
-                <div className="text-base font-bold text-foreground">{v.title}</div>
-                <p className="mt-1 text-sm text-muted-foreground">{v.body}</p>
+                <div className="text-[11px] font-bold uppercase tracking-[.13em] text-lime">
+                  Vision
+                </div>
+                <p className="mt-2 text-[clamp(1.2rem,1.9vw,1.45rem)] font-semibold leading-[1.4] text-white">
+                  Unlock smart and sustainable mobility solutions to drive Africa into her empowered
+                  future.
+                </p>
+              </div>
+              <p className="max-w-md text-[14.5px] leading-[1.7] text-white/50">
+                We're building Africa's sustainable mobility future — one swap, one ride, one
+                community at a time. Our values guide how we work, who we hire, and how we serve
+                every day.
+              </p>
+            </div>
+          </div>
+
+          <div className="group relative aspect-[4/3] overflow-hidden rounded-[28px]">
+            <img
+              src={collinPhoto}
+              alt="Collin Mugisha, CEO and Founder of Yongeza"
+              className="absolute inset-0 h-full w-full object-cover object-[center_30%] transition duration-500 group-hover:scale-[1.02]"
+              width={760}
+              height={507}
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0B2E16]/10 to-[#0B2E16]/80" />
+            <div className="absolute inset-0 grid place-items-center p-7 text-center">
+              <div>
+                <span className="mx-auto grid h-[66px] w-[66px] place-items-center rounded-full bg-lime text-ink transition group-hover:scale-110">
+                  <Play className="ml-1 h-6 w-6 fill-current" />
+                </span>
+                <p className="mt-4 text-sm text-white/90">
+                  Watch Collin Mugisha on Yongeza's mission
+                  <small className="mt-1 block text-xs text-white/60">yongezacapital.com</small>
+                </p>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div className="mt-12 text-[11px] font-bold uppercase tracking-[.13em] text-white/40">
+          Our values
+        </div>
+        <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+          {values.map((value) => (
+            <article
+              key={value.n}
+              className="rounded-[20px] border border-white/10 bg-white/[.04] p-5 transition hover:border-lime/40 hover:bg-white/[.06]"
+            >
+              <span className="grid h-[30px] w-[30px] place-items-center rounded-lg bg-lime/15 text-sm font-bold text-lime">
+                {value.n}
+              </span>
+              <h3 className="mt-3.5 text-[14.5px] font-bold leading-tight text-white">
+                {value.title}
+              </h3>
+              <p className="mt-2 text-[12.5px] leading-[1.6] text-white/50">{value.body}</p>
+            </article>
           ))}
         </div>
       </div>
-    </Section>
+    </section>
+  );
+}
+
+function Network() {
+  return (
+    <section id="network" className="scroll-mt-20 bg-[#EBF9E3] px-5 py-16 sm:px-10 md:py-24">
+      <div className="mx-auto max-w-[1200px]">
+        <SectionHeading
+          eyebrow="Our network"
+          title={
+            <>
+              Swap stations <span className="text-eco">across Uganda.</span>
+            </>
+          }
+          intro="Our growing network spans Kampala, Mbarara, Jinja, and beyond — with new sites added as we expand across East Africa."
+        />
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1.08fr_.92fr] lg:items-stretch lg:gap-10">
+          <div className="network-map relative min-h-[400px] overflow-hidden rounded-[28px] border border-[#C9D6CD]">
+            <div className="absolute left-[8%] top-[8%] inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-[#0E3F1E] shadow">
+              <span className="h-2 w-2 rounded-full bg-lime" />
+              Kampala, Uganda
+            </div>
+            {[
+              ["24%", "32%", "Kampala"],
+              ["49%", "51%", "Nakawa"],
+              ["65%", "29%", "Ntinda"],
+              ["38%", "70%", "Makindye"],
+              ["76%", "67%", "Mukono"],
+            ].map(([left, top, label], index) => (
+              <div
+                key={label}
+                className="absolute -translate-x-1/2 -translate-y-1/2"
+                style={{ left, top }}
+                aria-label={`${label} station cluster`}
+              >
+                <span
+                  className={`grid place-items-center rounded-full border-2 border-white bg-eco font-bold text-white shadow-lg ${
+                    index === 0 ? "h-12 w-12 text-sm" : "h-9 w-9 text-xs"
+                  }`}
+                >
+                  {index === 0 ? "18" : index * 4 + 3}
+                </span>
+              </div>
+            ))}
+            <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-[#0E3F1E] px-4 py-2 text-xs font-medium text-white">
+              <MapPin className="h-3.5 w-3.5 text-lime" />
+              50+ active stations
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-center">
+            <h3 className="text-2xl font-bold">Focused on Kampala — growing nationwide</h3>
+            <p className="mt-3 text-[15px] leading-[1.7] text-[#4A5751]">
+              Our densest cluster of swap stations is in Kampala, with active sites in Mbarara and
+              Jinja and new locations added as we expand across Uganda.
+            </p>
+            <div className="mt-6 space-y-2.5">
+              {[
+                ["Kampala", "Primary network"],
+                ["Mbarara", "Active"],
+                ["Jinja", "Active"],
+              ].map(([city, status]) => (
+                <div
+                  key={city}
+                  className="flex items-center justify-between rounded-xl border border-[#E3EAE5] bg-white px-4 py-3.5 text-sm"
+                >
+                  <span className="flex items-center gap-2.5 font-semibold">
+                    <MapPin className="h-4 w-4 text-eco" />
+                    {city}
+                  </span>
+                  <span className="text-xs text-[#4A5751]">{status}</span>
+                </div>
+              ))}
+            </div>
+            <a
+              href="https://www.google.com/maps/search/Yongeza+Uganda"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-eco px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#145A2B]"
+            >
+              Open full interactive map <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
 function Team() {
   return (
-    <Section
-      eyebrow="Who we are"
-      title={<>Built by people who've done this before.</>}
-      intro="30+ combined years of distributed-infrastructure experience across Africa — built at leading telecom, energy, and financial-services companies. That depth translates into how we run our swap-station network today."
-      tone="white"
-    >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {team.map((t) => (
-          <div key={t.name} className="rounded-2xl border border-border bg-secondary/40 p-7">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-forest-deep text-lg font-black text-lime">
-              {t.name
-                .split(" ")
-                .map((s) => s[0])
-                .slice(0, 2)
-                .join("")}
-            </div>
-            <h3 className="mt-5 text-lg font-bold text-foreground">{t.name}</h3>
-            <div className="text-xs font-bold uppercase tracking-widest text-forest">{t.role}</div>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t.body}</p>
+    <section id="team" className="scroll-mt-20 px-5 py-16 sm:px-10 md:py-24">
+      <div className="mx-auto max-w-[1200px]">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <SectionHeading
+            eyebrow="Who we are"
+            title="Built by people who've done this before"
+            intro="The Yongeza founding team brings a combined 30+ years of distributed-infrastructure experience across Africa — built at leading telecom infrastructure, energy, and financial-services companies. That operational depth translates directly into how we run our swap-station network today."
+          />
+          <div className="aspect-[4/3] overflow-hidden rounded-[28px] shadow-[0_6px_22px_rgba(23,34,27,.09)]">
+            <img
+              src={stationSignage}
+              alt="Yongeza Smart Energy Network station signage in Nateete, Kampala"
+              className="h-full w-full object-cover"
+              width={1100}
+              height={733}
+              loading="lazy"
+            />
           </div>
-        ))}
+        </div>
+
+        <div className="mt-11 grid gap-[18px] md:grid-cols-2 lg:grid-cols-3">
+          {team.map((member) => (
+            <article
+              key={member.name}
+              className="rounded-[20px] border border-[#E3EAE5] bg-white p-6 transition hover:border-lime hover:shadow-[0_6px_22px_rgba(23,34,27,.09)]"
+            >
+              <img
+                src={member.image}
+                alt={member.name}
+                className="h-16 w-16 rounded-full border-2 border-[#D5EFB7] object-cover"
+                width={180}
+                height={180}
+                loading="lazy"
+              />
+              <h3 className="mt-4 text-base font-semibold">{member.name}</h3>
+              <p className="mt-1 text-[11.5px] font-semibold uppercase tracking-[.05em] text-eco">
+                {member.role}
+              </p>
+              <p className="mt-3 text-[13.5px] leading-[1.65] text-[#4A5751]">{member.body}</p>
+              <a
+                href="https://www.linkedin.com/company/yongeza-capital/"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-[13px] font-semibold text-eco hover:text-[#145A2B]"
+                aria-label={`View ${member.name} on LinkedIn`}
+              >
+                <Linkedin className="h-4 w-4 fill-current" /> LinkedIn
+              </a>
+            </article>
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
 function Impact() {
   return (
-    <Section
+    <section
       id="impact"
-      eyebrow="Why it matters"
-      title={
-        <>
-          Every swap is a vote for{" "}
-          <span className="text-forest">cleaner air and better livelihoods.</span>
-        </>
-      }
-      intro="Kampala's air pollution runs 5–7× above WHO safe levels. Every rider who switches from petrol to electric eliminates 120 kg of CO₂ per year. Yongeza's infrastructure is how that transition happens — commercially, at scale, across East Africa."
+      className="scroll-mt-20 bg-[#0E3F1E] px-5 py-16 text-white sm:px-10 md:py-24"
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {impact.map((i) => (
-          <div
-            key={i.label}
-            className="rounded-2xl border border-forest/15 bg-lime/10 p-7"
-          >
-            <div className="text-4xl font-black text-forest-deep md:text-5xl">{i.value}</div>
-            <div className="mt-3 text-sm font-semibold text-foreground">{i.label}</div>
-            <div className="mt-1 text-xs text-muted-foreground">{i.sub}</div>
-          </div>
-        ))}
+      <div className="mx-auto max-w-[1200px]">
+        <SectionHeading
+          eyebrow="Why it matters"
+          title={
+            <>
+              Every swap is a vote for{" "}
+              <span className="text-lime">cleaner air and better livelihoods</span>
+            </>
+          }
+          dark
+        />
+        <p className="mt-6 max-w-[64ch] text-[17px] leading-[1.75] text-white/70">
+          Kampala's air pollution runs{" "}
+          <strong className="font-semibold text-white">5–7× above WHO safe levels</strong>. Every
+          rider who switches from petrol to electric eliminates{" "}
+          <strong className="font-semibold text-white">120 kg of CO₂ per year</strong>. Yongeza's
+          infrastructure is how that transition happens — commercially, at scale, across East
+          Africa.
+        </p>
+
+        <div className="mt-9 grid overflow-hidden rounded-[20px] bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          {impact.map((item) => (
+            <div
+              key={item.label}
+              className="border-b border-r border-white/10 bg-[#0E3F1E] p-7 text-center lg:py-9"
+            >
+              <div className="text-[clamp(2.1rem,3.4vw,2.9rem)] font-bold leading-none">
+                {item.value}
+                <sup className="ml-1 text-xl font-semibold text-lime">{item.suffix}</sup>
+              </div>
+              <p className="mt-2.5 text-[12.5px] leading-snug text-white/55">{item.label}</p>
+              <p className="mt-1 text-[11.5px] text-lime">{item.note}</p>
+            </div>
+          ))}
+        </div>
+
+        <ButtonLink href="mailto:info@yongezacapital.com" variant="outline">
+          See the full impact <ArrowRight className="h-4 w-4" />
+        </ButtonLink>
       </div>
-    </Section>
+    </section>
   );
 }
 
-function CTA() {
+function FinalCTA() {
   return (
-    <section id="contact" className="bg-forest-deep py-24 text-cream md:py-32">
-      <div className="mx-auto max-w-5xl px-6 text-center">
-        <span className="eyebrow eyebrow-dot text-lime">Let's build</span>
-        <h2 className="mt-4 text-4xl leading-tight md:text-6xl">
-          Ready to expand your <span className="text-lime">swap network?</span>
+    <section id="contact" className="scroll-mt-20 bg-lime px-5 py-16 text-center sm:px-10 md:py-24">
+      <div className="mx-auto max-w-[660px]">
+        <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.12] tracking-[-.02em] text-ink">
+          Ready to expand your swap network?
         </h2>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-cream/80">
+        <p className="mx-auto mt-4 max-w-[50ch] text-[17px] leading-[1.7] text-ink/70">
           If you're deploying electric two-wheelers in East Africa, Yongeza is your infrastructure
-          partner. We handle everything between you and the ground — so you can focus on what you
-          do best.
+          partner. We handle everything between you and the ground.
         </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <a
-            href="mailto:info@yongezacapital.com"
-            className="inline-flex items-center gap-2 rounded-full bg-lime px-7 py-3.5 text-sm font-semibold text-forest-deep transition hover:brightness-95"
-          >
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <ButtonLink href="mailto:info@yongezacapital.com" variant="dark">
             Start a conversation <ArrowRight className="h-4 w-4" />
-          </a>
-          <a
-            href="#"
-            className="inline-flex items-center rounded-full border border-cream/30 px-7 py-3.5 text-sm font-semibold text-cream transition hover:bg-cream/10"
-          >
-            WhatsApp us
-          </a>
+          </ButtonLink>
+          <ButtonLink href="tel:+256326901602" variant="ghost">
+            Call reception
+          </ButtonLink>
         </div>
       </div>
     </section>
@@ -742,36 +1041,79 @@ function CTA() {
 
 function Footer() {
   return (
-    <footer className="border-t border-border bg-background py-16">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 md:grid-cols-3">
+    <footer className="bg-ink px-5 py-12 text-white sm:px-10 md:pt-14">
+      <div className="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm text-muted-foreground">
+          <Logo inverse />
+          <p className="mt-4 max-w-[36ch] text-[13.5px] italic leading-[1.65] text-white/55">
             Africa's first dedicated property manager for e-mobility swap infrastructure.
           </p>
+          <div className="mt-6 flex gap-3">
+            <a
+              href="https://www.linkedin.com/company/yongeza-capital/"
+              target="_blank"
+              rel="noreferrer"
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/70 transition hover:border-lime hover:text-lime"
+              aria-label="Yongeza on LinkedIn"
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
+            <a
+              href="https://yongezacapital.com"
+              target="_blank"
+              rel="noreferrer"
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/70 transition hover:border-lime hover:text-lime"
+              aria-label="Yongeza website"
+            >
+              <Globe2 className="h-4 w-4" />
+            </a>
+          </div>
         </div>
+
         <div>
-          <div className="text-xs font-bold uppercase tracking-widest text-forest">Company</div>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li><a href="#top" className="hover:text-forest-deep">Home</a></li>
-            <li><a href="#impact" className="hover:text-forest-deep">Our Impact</a></li>
-            <li><a href="#news" className="hover:text-forest-deep">News</a></li>
-            <li><a href="#" className="hover:text-forest-deep">LinkedIn</a></li>
-          </ul>
+          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/45">Company</h3>
+          <nav className="mt-4 space-y-2.5 text-sm text-white/70" aria-label="Footer navigation">
+            <a href="#top" className="block hover:text-lime">
+              Home
+            </a>
+            <a href="#impact" className="block hover:text-lime">
+              Our Impact
+            </a>
+            <a href="#network" className="block hover:text-lime">
+              Our Network
+            </a>
+            <a href="#team" className="block hover:text-lime">
+              Our Team
+            </a>
+          </nav>
         </div>
+
         <div>
-          <div className="text-xs font-bold uppercase tracking-widest text-forest">Get in touch</div>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li>info@yongezacapital.com</li>
-            <li>NOC: +256 326 901 601</li>
-            <li>Reception: +256 326 901 602</li>
-            <li className="pt-2">Ghats Complex, Plot 75,<br />Next to Chint Centre, Jinja Road,<br />Kampala, Uganda</li>
-          </ul>
+          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/45">
+            Get in touch
+          </h3>
+          <div className="mt-4 space-y-2.5 text-sm leading-[1.6] text-white/70">
+            <a href="mailto:info@yongezacapital.com" className="block hover:text-lime">
+              info@yongezacapital.com
+            </a>
+            <p>NOC: +256 326 901 601</p>
+            <p>Reception: +256 326 901 602</p>
+            <p className="pt-1">
+              Ghats Complex, Plot 75,
+              <br />
+              Next to Chint Centre, Jinja Road,
+              <br />
+              Kampala, Uganda
+            </p>
+          </div>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 text-xs text-muted-foreground">
+
+      <div className="mx-auto mt-9 flex max-w-[1200px] flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-white/40">
         <span>© 2026 Yongeza Capital. Driving sustainable change in urban mobility.</span>
-        <span>Built for Africa.</span>
+        <span className="inline-flex items-center gap-2">
+          <Layers3 className="h-4 w-4 text-lime" /> Built for Africa.
+        </span>
       </div>
     </footer>
   );
