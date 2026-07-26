@@ -257,7 +257,7 @@ function Logo({ inverse = false }: { inverse?: boolean }) {
   const src = inverse ? logoDark.url : logoLight.url;
   return (
     <a href="#top" aria-label="Yongeza home" className="inline-flex items-center">
-      <img src={src} alt="Yongeza" className="h-14 w-auto sm:h-16" />
+      <img src={src} alt="Yongeza" className="h-21 w-auto sm:h-24" />
     </a>
   );
 }
