@@ -515,7 +515,7 @@ function SectionHeading({
 
 function Partnership() {
   return (
-    <section id="partnership" className="scroll-mt-20 px-5 py-16 sm:px-10 md:py-24">
+    <section id="partnership" className="scroll-mt-20 px-5 pt-20 pb-16 sm:px-10 sm:pt-24 md:pt-32 md:pb-24">
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading
           eyebrow="The partnership model"
