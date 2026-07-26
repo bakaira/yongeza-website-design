@@ -377,7 +377,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100svh-72px)] items-center overflow-hidden lg:min-h-[88vh]">
+    <section className="relative flex min-h-[calc(100svh-96px)] items-center overflow-hidden sm:min-h-[calc(100svh-112px)] lg:min-h-[88vh]">
       <div className="absolute inset-0">
         <img
           src={heroImg}
