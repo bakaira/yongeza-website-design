@@ -281,7 +281,7 @@ function Header() {
               Home
               <ChevronDown className="h-4 w-4 transition group-hover:rotate-180" />
             </a>
-            <div className="invisible absolute left-0 top-[calc(100%+8px)] w-64 translate-y-1 rounded-xl border border-[#E3EAE5] bg-white p-2 opacity-0 shadow-[0_18px_48px_rgba(23,34,27,.14)] transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div className="invisible absolute left-0 top-full w-64 translate-y-1 rounded-xl border border-[#E3EAE5] bg-white p-2 opacity-0 shadow-[0_18px_48px_rgba(23,34,27,.14)] transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               {[
                 ["How it works", "#partnership"],
                 ["Multi-OEM model", "#colocation"],
@@ -301,11 +301,38 @@ function Header() {
               ))}
             </div>
           </div>
+          <div className="group relative">
+            <a
+              href="/impact"
+              className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-[14.5px] font-medium text-[#4A5751] transition hover:bg-[#EBF9E3] hover:text-ink"
+            >
+              Our Impact
+              <ChevronDown className="h-4 w-4 transition group-hover:rotate-180" />
+            </a>
+            <div className="invisible absolute left-0 top-full w-72 translate-y-1 rounded-xl border border-[#E3EAE5] bg-white p-2 opacity-0 shadow-[0_18px_48px_rgba(23,34,27,.14)] transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              {[
+                ["Impact at a glance", "/impact#impact-glance"],
+                ["Climate action", "/impact#impact-climate"],
+                ["How every swap cuts carbon", "/impact#impact-mechanism"],
+                ["Rider livelihoods", "/impact#impact-livelihoods"],
+                ["UN Sustainable Development Goals", "/impact#impact-sdgs"],
+                ["Transparency & reporting", "/impact#impact-transparency"],
+              ].map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#4A5751] transition hover:bg-[#EBF9E3] hover:text-eco"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
           <a
-            href="#impact"
+            href="/news"
             className="rounded-full px-4 py-2 text-[14.5px] font-medium text-[#4A5751] transition hover:bg-[#EBF9E3] hover:text-ink"
           >
-            Our Impact
+            News
           </a>
           <a
             href="#team"
@@ -350,7 +377,8 @@ function Header() {
               ["Multi-OEM model", "#colocation"],
               ["Our network", "#network"],
               ["Our team", "#team"],
-              ["Our impact", "#impact"],
+              ["Our impact", "/impact"],
+              ["News", "/news"],
               ["Contact us", "#contact"],
             ].map(([label, href]) => (
               <a
@@ -411,7 +439,7 @@ function Hero() {
             <ButtonLink href="#partnership" variant="primary">
               How it works <ArrowRight className="h-[18px] w-[18px]" />
             </ButtonLink>
-            <ButtonLink href="#impact" variant="outline">
+            <ButtonLink href="/impact" variant="outline">
               Our impact
             </ButtonLink>
             <ButtonLink href="#contact" variant="outline">
@@ -515,7 +543,10 @@ function SectionHeading({
 
 function Partnership() {
   return (
-    <section id="partnership" className="scroll-mt-24 px-5 pt-20 pb-16 sm:scroll-mt-28 sm:px-10 sm:pt-24 md:pt-32 md:pb-24">
+    <section
+      id="partnership"
+      className="scroll-mt-24 px-5 pt-20 pb-16 sm:scroll-mt-28 sm:px-10 sm:pt-24 md:pt-32 md:pb-24"
+    >
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading
           eyebrow="The partnership model"
@@ -569,7 +600,10 @@ function SharedInfrastructure() {
   ];
 
   return (
-    <section id="colocation" className="scroll-mt-24 bg-[#F2FFF7] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
+    <section
+      id="colocation"
+      className="scroll-mt-24 bg-[#F2FFF7] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24"
+    >
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <SectionHeading
@@ -702,7 +736,10 @@ function Advantages() {
 
 function Parallel() {
   return (
-    <section id="analogy" className="scroll-mt-24 bg-[#F7FBF4] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
+    <section
+      id="analogy"
+      className="scroll-mt-24 bg-[#F7FBF4] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24"
+    >
       <div className="mx-auto max-w-[1200px] rounded-[28px] bg-[#0E3F1E] p-7 text-white sm:p-10 lg:p-14">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14">
           <div>
@@ -741,7 +778,10 @@ function Parallel() {
 
 function Purpose() {
   return (
-    <section id="purpose" className="scroll-mt-24 bg-[#0E3F1E] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
+    <section
+      id="purpose"
+      className="scroll-mt-24 bg-[#0E3F1E] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24"
+    >
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
@@ -822,7 +862,10 @@ function Purpose() {
 
 function Network() {
   return (
-    <section id="network" className="scroll-mt-24 bg-[#EBF9E3] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
+    <section
+      id="network"
+      className="scroll-mt-24 bg-[#EBF9E3] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24"
+    >
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading
           eyebrow="Our network"
@@ -1007,7 +1050,7 @@ function Impact() {
           ))}
         </div>
 
-        <ButtonLink href="mailto:info@yongezacapital.com" variant="outline">
+        <ButtonLink href="/impact" variant="outline">
           See the full impact <ArrowRight className="h-4 w-4" />
         </ButtonLink>
       </div>
@@ -1017,7 +1060,10 @@ function Impact() {
 
 function FinalCTA() {
   return (
-    <section id="contact" className="scroll-mt-24 bg-lime px-5 py-16 text-center sm:scroll-mt-28 sm:px-10 md:py-24">
+    <section
+      id="contact"
+      className="scroll-mt-24 bg-lime px-5 py-16 text-center sm:scroll-mt-28 sm:px-10 md:py-24"
+    >
       <div className="mx-auto max-w-[660px]">
         <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.12] tracking-[-.02em] text-ink">
           Ready to expand your swap network?
@@ -1073,11 +1119,14 @@ function Footer() {
         <div>
           <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/45">Company</h3>
           <nav className="mt-4 space-y-2.5 text-sm text-white/70" aria-label="Footer navigation">
-            <a href="#top" className="block hover:text-lime">
+            <a href="/" className="block hover:text-lime">
               Home
             </a>
-            <a href="#impact" className="block hover:text-lime">
+            <a href="/impact" className="block hover:text-lime">
               Our Impact
+            </a>
+            <a href="/news" className="block hover:text-lime">
+              News
             </a>
             <a href="#network" className="block hover:text-lime">
               Our Network
