@@ -420,7 +420,7 @@ function Hero() {
           </div>
         </div>
 
-        <div className="mt-10 grid overflow-hidden rounded-2xl border border-white/20 bg-white/15 backdrop-blur-xl sm:grid-cols-2 lg:absolute lg:bottom-[-4px] lg:right-10 lg:mt-0 lg:w-[440px]">
+        <div className="mt-10 grid overflow-hidden rounded-2xl border border-white/20 bg-white/15 backdrop-blur-xl sm:grid-cols-2 lg:absolute lg:bottom-12 lg:right-10 lg:mt-0 lg:w-[440px]">
           {stats.map((stat) => (
             <div
               key={stat.label}
