@@ -420,11 +420,11 @@ function Hero() {
           </div>
         </div>
 
-        <div className="mt-10 grid overflow-hidden rounded-2xl border border-white/20 bg-white/15 backdrop-blur-xl sm:grid-cols-2 lg:absolute lg:bottom-[-4px] lg:right-10 lg:mt-0 lg:w-[420px]">
+        <div className="mt-10 grid overflow-hidden rounded-2xl border border-white/20 bg-white/15 backdrop-blur-xl sm:grid-cols-2 lg:absolute lg:bottom-[-4px] lg:right-10 lg:mt-0 lg:w-[440px]">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="border-b border-white/10 bg-[#0B2E16]/60 p-5 odd:border-r last:border-b-0 sm:[&:nth-child(3)]:border-b-0"
+              className="border-b border-white/10 bg-[#0B2E16]/60 p-5 sm:p-6 lg:p-7 odd:border-r last:border-b-0 sm:[&:nth-child(3)]:border-b-0"
             >
               <div className="text-[2rem] font-bold leading-none tracking-tight text-white">
                 {stat.value}
@@ -515,7 +515,7 @@ function SectionHeading({
 
 function Partnership() {
   return (
-    <section id="partnership" className="scroll-mt-20 px-5 py-16 sm:px-10 md:py-24">
+    <section id="partnership" className="scroll-mt-20 px-5 pt-20 pb-16 sm:px-10 sm:pt-24 md:pt-32 md:pb-24">
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading
           eyebrow="The partnership model"
