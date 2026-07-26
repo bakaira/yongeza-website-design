@@ -515,7 +515,7 @@ function SectionHeading({
 
 function Partnership() {
   return (
-    <section id="partnership" className="scroll-mt-20 px-5 pt-20 pb-16 sm:px-10 sm:pt-24 md:pt-32 md:pb-24">
+    <section id="partnership" className="scroll-mt-24 px-5 pt-20 pb-16 sm:scroll-mt-28 sm:px-10 sm:pt-24 md:pt-32 md:pb-24">
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading
           eyebrow="The partnership model"
@@ -569,7 +569,7 @@ function SharedInfrastructure() {
   ];
 
   return (
-    <section id="colocation" className="scroll-mt-20 bg-[#F2FFF7] px-5 py-16 sm:px-10 md:py-24">
+    <section id="colocation" className="scroll-mt-24 bg-[#F2FFF7] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <SectionHeading
@@ -665,7 +665,7 @@ function SharedInfrastructure() {
 
 function Advantages() {
   return (
-    <section id="benefits" className="scroll-mt-20 px-5 py-16 sm:px-10 md:py-24">
+    <section id="benefits" className="scroll-mt-24 px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading
           eyebrow="Why partners choose Yongeza"
@@ -702,7 +702,7 @@ function Advantages() {
 
 function Parallel() {
   return (
-    <section id="analogy" className="scroll-mt-20 bg-[#F7FBF4] px-5 py-16 sm:px-10 md:py-24">
+    <section id="analogy" className="scroll-mt-24 bg-[#F7FBF4] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
       <div className="mx-auto max-w-[1200px] rounded-[28px] bg-[#0E3F1E] p-7 text-white sm:p-10 lg:p-14">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14">
           <div>
@@ -741,7 +741,7 @@ function Parallel() {
 
 function Purpose() {
   return (
-    <section id="purpose" className="scroll-mt-20 bg-[#0E3F1E] px-5 py-16 sm:px-10 md:py-24">
+    <section id="purpose" className="scroll-mt-24 bg-[#0E3F1E] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
@@ -822,7 +822,7 @@ function Purpose() {
 
 function Network() {
   return (
-    <section id="network" className="scroll-mt-20 bg-[#EBF9E3] px-5 py-16 sm:px-10 md:py-24">
+    <section id="network" className="scroll-mt-24 bg-[#EBF9E3] px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading
           eyebrow="Our network"
@@ -909,7 +909,7 @@ function Network() {
 
 function Team() {
   return (
-    <section id="team" className="scroll-mt-20 px-5 py-16 sm:px-10 md:py-24">
+    <section id="team" className="scroll-mt-24 px-5 py-16 sm:scroll-mt-28 sm:px-10 md:py-24">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <SectionHeading
@@ -969,7 +969,7 @@ function Impact() {
   return (
     <section
       id="impact"
-      className="scroll-mt-20 bg-[#0E3F1E] px-5 py-16 text-white sm:px-10 md:py-24"
+      className="scroll-mt-24 bg-[#0E3F1E] px-5 py-16 text-white sm:scroll-mt-28 sm:px-10 md:py-24"
     >
       <div className="mx-auto max-w-[1200px]">
         <SectionHeading
@@ -1017,7 +1017,7 @@ function Impact() {
 
 function FinalCTA() {
   return (
-    <section id="contact" className="scroll-mt-20 bg-lime px-5 py-16 text-center sm:px-10 md:py-24">
+    <section id="contact" className="scroll-mt-24 bg-lime px-5 py-16 text-center sm:scroll-mt-28 sm:px-10 md:py-24">
       <div className="mx-auto max-w-[660px]">
         <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.12] tracking-[-.02em] text-ink">
           Ready to expand your swap network?
