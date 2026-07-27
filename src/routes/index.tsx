@@ -918,7 +918,7 @@ function Network() {
               ))}
             </div>
             <a
-              href="https://www.google.com/maps/search/Yongeza+Uganda"
+              href="https://www.google.com/maps/d/viewer?mid=1VGwTJIC5InoP1CqSRl8xnOpwgxJhMXo"
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-eco px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#145A2B]"
