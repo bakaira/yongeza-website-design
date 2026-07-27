@@ -878,38 +878,20 @@ function Network() {
         />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.08fr_.92fr] lg:items-stretch lg:gap-10">
-          <div className="network-map relative min-h-[400px] overflow-hidden rounded-[28px] border border-[#C9D6CD]">
-            <div className="absolute left-[8%] top-[8%] inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-[#0E3F1E] shadow">
-              <span className="h-2 w-2 rounded-full bg-lime" />
-              Kampala, Uganda
-            </div>
-            {[
-              ["24%", "32%", "Kampala"],
-              ["49%", "51%", "Nakawa"],
-              ["65%", "29%", "Ntinda"],
-              ["38%", "70%", "Makindye"],
-              ["76%", "67%", "Mukono"],
-            ].map(([left, top, label], index) => (
-              <div
-                key={label}
-                className="absolute -translate-x-1/2 -translate-y-1/2"
-                style={{ left, top }}
-                aria-label={`${label} station cluster`}
-              >
-                <span
-                  className={`grid place-items-center rounded-full border-2 border-white bg-eco font-bold text-white shadow-lg ${
-                    index === 0 ? "h-12 w-12 text-sm" : "h-9 w-9 text-xs"
-                  }`}
-                >
-                  {index === 0 ? "18" : index * 4 + 3}
-                </span>
-              </div>
-            ))}
-            <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-[#0E3F1E] px-4 py-2 text-xs font-medium text-white">
+          <div className="relative min-h-[400px] overflow-hidden rounded-[28px] border border-[#C9D6CD] bg-white lg:min-h-[520px]">
+            <iframe
+              src="https://www.google.com/maps/d/embed?mid=1VGwTJIC5InoP1CqSRl8xnOpwgxJhMXo"
+              title="Yongeza battery-swap station locations across Uganda"
+              loading="lazy"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
+            />
+            <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-[#0E3F1E] px-4 py-2 text-xs font-medium text-white shadow-lg">
               <MapPin className="h-3.5 w-3.5 text-lime" />
               50+ active stations
             </div>
           </div>
+
 
           <div className="flex flex-col justify-center">
             <h3 className="text-2xl font-bold">Focused on Kampala — growing nationwide</h3>
@@ -936,7 +918,7 @@ function Network() {
               ))}
             </div>
             <a
-              href="https://www.google.com/maps/search/Yongeza+Uganda"
+              href="https://www.google.com/maps/d/viewer?mid=1VGwTJIC5InoP1CqSRl8xnOpwgxJhMXo"
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-eco px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#145A2B]"
