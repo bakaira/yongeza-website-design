@@ -139,15 +139,6 @@
   animation: hero-pulse 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
 }
 
-.network-map {
-  background-color: #dcebdd;
-  background-image:
-    radial-gradient(circle at 42% 44%, rgba(170, 194, 44, 0.32), transparent 17%),
-    radial-gradient(circle at 70% 70%, rgba(25, 124, 59, 0.16), transparent 20%),
-    repeating-linear-gradient(32deg, transparent 0 42px, rgba(255, 255, 255, 0.72) 43px 47px),
-    repeating-linear-gradient(118deg, transparent 0 58px, rgba(25, 124, 59, 0.12) 59px 61px);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
