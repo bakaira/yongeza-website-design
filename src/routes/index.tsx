@@ -878,17 +878,19 @@ function Network() {
         />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.08fr_.92fr] lg:items-stretch lg:gap-10">
-          <div className="min-h-[480px] overflow-hidden rounded-[28px] border border-[#C9D6CD] bg-white shadow-[0_6px_22px_rgba(23,34,27,.09)]">
+          <div className="relative min-h-[400px] overflow-hidden rounded-[28px] border border-[#C9D6CD] bg-white lg:min-h-[520px]">
             <iframe
               src="https://www.google.com/maps/d/embed?mid=1B1qPG-1luH6vlYjOeIdEPL-Y2fLdrtw&ehbc=2E312F"
-              title="Yongeza swap station network map"
-              width="640"
-              height="480"
-              className="h-full min-h-[480px] w-full border-0"
+              title="Yongeza battery-swap station locations across Uganda"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
             />
+            <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-[#0E3F1E] px-4 py-2 text-xs font-medium text-white shadow-lg">
+              <MapPin className="h-3.5 w-3.5 text-lime" />
+              50+ active stations
+            </div>
           </div>
 
           <div className="flex flex-col justify-center">
@@ -916,7 +918,7 @@ function Network() {
               ))}
             </div>
             <a
-              href="https://www.google.com/maps/d/embed?mid=1B1qPG-1luH6vlYjOeIdEPL-Y2fLdrtw&ehbc=2E312F"
+              href="https://www.google.com/maps/d/viewer?mid=1B1qPG-1luH6vlYjOeIdEPL-Y2fLdrtw"
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 self-start rounded-full bg-eco px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#145A2B]"
