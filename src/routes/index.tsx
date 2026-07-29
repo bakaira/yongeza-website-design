@@ -15,7 +15,6 @@ import {
   Linkedin,
   MapPin,
   Menu,
-  Play,
   Radio,
   Search,
   ShieldCheck,
@@ -812,27 +811,16 @@ function Purpose() {
             </div>
           </div>
 
-          <div className="group relative aspect-[4/3] overflow-hidden rounded-[28px]">
-            <img
-              src={collinPhoto}
-              alt="Collin Mugisha, CEO and Founder of Yongeza"
-              className="absolute inset-0 h-full w-full object-cover object-[center_30%] transition duration-500 group-hover:scale-[1.02]"
-              width={760}
-              height={507}
+          <div className="relative aspect-video overflow-hidden rounded-[28px] bg-black shadow-2xl shadow-black/20 lg:self-center">
+            <iframe
+              src="https://www.youtube.com/embed/yJFxWcjlXPI?rel=0"
+              title="Collin Mugisha, CEO and Founder of Yongeza, on Yongeza's mission"
               loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full border-0"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0B2E16]/10 to-[#0B2E16]/80" />
-            <div className="absolute inset-0 grid place-items-center p-7 text-center">
-              <div>
-                <span className="mx-auto grid h-[66px] w-[66px] place-items-center rounded-full bg-lime text-ink transition group-hover:scale-110">
-                  <Play className="ml-1 h-6 w-6 fill-current" />
-                </span>
-                <p className="mt-4 text-sm text-white/90">
-                  Watch Collin Mugisha on Yongeza's mission
-                  <small className="mt-1 block text-xs text-white/60">yongezacapital.com</small>
-                </p>
-              </div>
-            </div>
           </div>
         </div>
 
