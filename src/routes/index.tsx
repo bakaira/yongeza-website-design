@@ -50,7 +50,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Sell more bikes. Make more swaps. Never be a landlord. Africa's first dedicated property manager for e-mobility swap infrastructure.",
+          "Yongeza manages battery-swap infrastructure for electric two-wheeler OEMs and fleet operators across Uganda — sites, staff, uptime, and energy.",
       },
     ],
   }),
