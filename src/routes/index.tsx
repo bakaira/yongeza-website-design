@@ -862,7 +862,7 @@ function Network() {
               Swap stations <span className="text-eco">across Uganda.</span>
             </>
           }
-          intro="Our growing network spans Kampala, Mbarara, Jinja, and beyond — with new sites added as we expand across East Africa."
+          intro="Our growing network spans Kampala, Masaka, Mbarara, Jinja, and beyond — with new sites added as we expand across East Africa."
         />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.08fr_.92fr] lg:items-stretch lg:gap-10">
@@ -884,12 +884,13 @@ function Network() {
           <div className="flex flex-col justify-center">
             <h3 className="text-2xl font-bold">Focused on Kampala — growing nationwide</h3>
             <p className="mt-3 text-[15px] leading-[1.7] text-[#4A5751]">
-              Our densest cluster of swap stations is in Kampala, with active sites in Mbarara and
-              Jinja and new locations added as we expand across Uganda.
+              Our densest cluster of swap stations is in Kampala, with active sites in Masaka,
+              Mbarara and Jinja and new locations added as we expand across Uganda.
             </p>
             <div className="mt-6 space-y-2.5">
               {[
                 ["Kampala", "Primary network"],
+                ["Masaka", "Active"],
                 ["Mbarara", "Active"],
                 ["Jinja", "Active"],
               ].map(([city, status]) => (
