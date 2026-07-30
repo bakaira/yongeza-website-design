@@ -77,18 +77,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Yongeza | Africa's E-Mobility Infrastructure Partner" },
-      {
-        name: "description",
-        content:
-          "Yongeza manages battery-swap infrastructure for electric two-wheeler OEMs and fleet operators across Uganda — sites, staff, uptime, and energy.",
-      },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Yongeza | Africa's E-Mobility Infrastructure Partner" },
-      {
-        property: "og:description",
-        content: "Africa's first dedicated property manager for e-mobility swap infrastructure.",
-      },
+      { property: "og:site_name", content: "Yongeza" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -99,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon.jpg", type: "image/jpeg" },
+      { rel: "icon", href: "/favicon.jpg", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,

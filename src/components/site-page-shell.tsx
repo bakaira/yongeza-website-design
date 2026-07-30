@@ -29,7 +29,7 @@ function Logo({ inverse = false }: { inverse?: boolean }) {
   const src = inverse ? logoDark.url : logoLight.url;
   return (
     <a href="/" aria-label="Yongeza home" className="inline-flex items-center">
-      <img src={src} alt="Yongeza" className="h-21 w-auto sm:h-24" />
+      <img src={src} alt="Yongeza Capital logo" className="h-21 w-auto sm:h-24" />
     </a>
   );
 }
@@ -183,7 +183,7 @@ export function SitePageFooter() {
       <div className="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo inverse />
-          <p className="mt-4 max-w-[36ch] text-[13.5px] italic leading-[1.65] text-white/55">
+          <p className="mt-4 max-w-[36ch] text-[13.5px] italic leading-[1.65] text-white/70">
             Africa's first dedicated property manager for e-mobility swap infrastructure.
           </p>
           <div className="mt-6 flex gap-3">
@@ -209,7 +209,7 @@ export function SitePageFooter() {
         </div>
 
         <div>
-          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/45">Company</h3>
+          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/70">Company</h3>
           <nav className="mt-4 space-y-2.5 text-sm text-white/70" aria-label="Footer navigation">
             <a href="/" className="block hover:text-lime">
               Home
@@ -227,7 +227,7 @@ export function SitePageFooter() {
         </div>
 
         <div>
-          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/45">
+          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/70">
             Get in touch
           </h3>
           <div className="mt-4 space-y-2.5 text-sm leading-[1.6] text-white/70">
@@ -247,7 +247,7 @@ export function SitePageFooter() {
         </div>
       </div>
 
-      <div className="mx-auto mt-9 flex max-w-[1200px] flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-white/40">
+      <div className="mx-auto mt-9 flex max-w-[1200px] flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-white/65">
         <span>© 2026 Yongeza Capital. Driving sustainable change in urban mobility.</span>
         <span className="inline-flex items-center gap-2">
           <Layers3 className="h-4 w-4 text-lime" /> Built for Africa.
