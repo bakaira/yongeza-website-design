@@ -77,23 +77,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Yongeza | Africa's E-Mobility Infrastructure Partner" },
-      {
-        name: "description",
-        content:
-          "Yongeza manages battery-swap infrastructure for electric two-wheeler OEMs and fleet operators across Uganda — sites, staff, uptime, and energy.",
-      },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Yongeza | Africa's E-Mobility Infrastructure Partner" },
-      {
-        property: "og:description",
-        content: "Yongeza manages battery-swap infrastructure for electric two-wheeler OEMs and fleet operators across Uganda — sites, staff, uptime, and energy.",
-      },
+      { property: "og:site_name", content: "Yongeza" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Yongeza | Africa's E-Mobility Infrastructure Partner" },
-      { name: "twitter:description", content: "Yongeza manages battery-swap infrastructure for electric two-wheeler OEMs and fleet operators across Uganda — sites, staff, uptime, and energy." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0e5d3f58-1296-4c86-b788-1d73da3bd3a1/id-preview-73af5b52--cd5360aa-06e7-4908-b6c4-15d304d6dd60.lovable.app-1785317969603.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0e5d3f58-1296-4c86-b788-1d73da3bd3a1/id-preview-73af5b52--cd5360aa-06e7-4908-b6c4-15d304d6dd60.lovable.app-1785317969603.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
