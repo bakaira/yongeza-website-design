@@ -8,20 +8,35 @@ import zemboImage from "@/assets/news-zembo.jpg";
 import stationRender from "@/assets/station-render.jpg";
 import { PageEyebrow, SitePageFooter, SitePageHeader } from "@/components/site-page-shell";
 
+const NEWS_TITLE = "News & Announcements | Yongeza";
+const NEWS_DESCRIPTION =
+  "Partnerships, investment milestones, and network expansion updates from Yongeza Capital.";
+const NEWS_URL = "https://yongezacapital.com/news";
+
 export const Route = createFileRoute("/news")({
   head: () => ({
     meta: [
-      { title: "News & Announcements | Yongeza" },
-      {
-        name: "description",
-        content:
-          "Partnerships, investment milestones, and network expansion updates from Yongeza Capital.",
-      },
-      { property: "og:title", content: "News & Announcements | Yongeza" },
+      { title: NEWS_TITLE },
+      { name: "description", content: NEWS_DESCRIPTION },
+      { property: "og:title", content: NEWS_TITLE },
       {
         property: "og:description",
         content:
           "The latest partnerships and milestones from East Africa's e-mobility infrastructure network.",
+      },
+      { property: "og:url", content: NEWS_URL },
+      { name: "twitter:title", content: NEWS_TITLE },
+      { name: "twitter:description", content: NEWS_DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: NEWS_URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: newsSchemaItems,
+        }),
       },
     ],
   }),
