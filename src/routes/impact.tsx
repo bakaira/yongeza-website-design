@@ -18,22 +18,27 @@ import impactHero from "@/assets/impact-hero.jpg";
 import riderLivelihoods from "@/assets/rider-livelihoods.jpg";
 import { PageEyebrow, SitePageFooter, SitePageHeader } from "@/components/site-page-shell";
 
+const IMPACT_TITLE = "Our Impact | Yongeza";
+const IMPACT_DESCRIPTION =
+  "See how Yongeza's battery-swap network cuts emissions, improves rider livelihoods, and creates green jobs across Uganda.";
+const IMPACT_URL = "https://yongezacapital.com/impact";
+
 export const Route = createFileRoute("/impact")({
   head: () => ({
     meta: [
-      { title: "Our Impact | Yongeza" },
-      {
-        name: "description",
-        content:
-          "See how Yongeza's battery-swap network cuts emissions, improves rider livelihoods, and creates green jobs across Uganda.",
-      },
-      { property: "og:title", content: "Our Impact | Yongeza" },
+      { title: IMPACT_TITLE },
+      { name: "description", content: IMPACT_DESCRIPTION },
+      { property: "og:title", content: IMPACT_TITLE },
       {
         property: "og:description",
         content:
           "Every swap is a measurable climate action — powered by real operational data from Yongeza's network.",
       },
+      { property: "og:url", content: IMPACT_URL },
+      { name: "twitter:title", content: IMPACT_TITLE },
+      { name: "twitter:description", content: IMPACT_DESCRIPTION },
     ],
+    links: [{ rel: "canonical", href: IMPACT_URL }],
   }),
   component: ImpactPage,
 });
