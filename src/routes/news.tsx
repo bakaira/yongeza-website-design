@@ -90,6 +90,32 @@ const articles = [
   },
 ];
 
+const articleDates: Record<string, string> = {
+  "May 2026": "2026-05-01",
+  "Q4 2025": "2025-10-01",
+  "2024": "2024-01-01",
+};
+
+const newsSchemaItems = articles.map((article, index) => ({
+  "@type": "ListItem",
+  position: index + 1,
+  item: {
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.body,
+    datePublished: articleDates[article.date] ?? undefined,
+    image: `https://yongezacapital.com${article.image}`,
+    url: article.href,
+    publisher: {
+      "@type": "Organization",
+      name: "Yongeza Capital",
+      url: "https://yongezacapital.com",
+    },
+  },
+}));
+
+
+
 function NewsPage() {
   return (
     <div id="top" className="min-h-screen bg-white text-ink">
