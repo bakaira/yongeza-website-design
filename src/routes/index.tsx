@@ -34,24 +34,76 @@ import stationSignage from "@/assets/station-signage.jpg";
 import logoLight from "@/assets/yongeza-logo.webp.asset.json";
 import logoDark from "@/assets/yongeza-logo-dark.png.asset.json";
 
+const SITE_URL = "https://yongezacapital.com";
+const OG_IMAGE =
+  "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0e5d3f58-1296-4c86-b788-1d73da3bd3a1/id-preview-73af5b52--cd5360aa-06e7-4908-b6c4-15d304d6dd60.lovable.app-1785317969603.png";
+const HOME_TITLE = "Yongeza | Africa's E-Mobility Infrastructure Partner";
+const HOME_DESCRIPTION =
+  "Yongeza manages battery-swap infrastructure for electric two-wheeler OEMs and fleet operators across Uganda — sites, staff, uptime, and energy.";
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Yongeza Capital",
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.jpg`,
+  description: HOME_DESCRIPTION,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Ghats Complex, Plot 75, Next to Chint Centre, Jinja Road",
+    addressLocality: "Kampala",
+    addressCountry: "UG",
+  },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: "+256326901601",
+      contactType: "technical support",
+      email: "info@yongezacapital.com",
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: "+256326901602",
+      contactType: "customer service",
+      email: "info@yongezacapital.com",
+    },
+  ],
+};
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Yongeza Capital",
+  image: OG_IMAGE,
+  url: SITE_URL,
+  telephone: "+256326901602",
+  email: "info@yongezacapital.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Ghats Complex, Plot 75, Next to Chint Centre, Jinja Road",
+    addressLocality: "Kampala",
+    addressCountry: "UG",
+  },
+  areaServed: ["Kampala", "Masaka", "Mbarara", "Jinja"],
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Yongeza | Africa's E-Mobility Infrastructure Partner" },
-      {
-        name: "description",
-        content:
-          "Yongeza manages battery-swap infrastructure for electric two-wheeler OEMs and fleet operators across Uganda — sites, staff, uptime, and energy.",
-      },
-      {
-        property: "og:title",
-        content: "Yongeza | Africa's E-Mobility Infrastructure Partner",
-      },
-      {
-        property: "og:description",
-        content:
-          "Yongeza manages battery-swap infrastructure for electric two-wheeler OEMs and fleet operators across Uganda — sites, staff, uptime, and energy.",
-      },
+      { title: HOME_TITLE },
+      { name: "description", content: HOME_DESCRIPTION },
+      { property: "og:title", content: HOME_TITLE },
+      { property: "og:description", content: HOME_DESCRIPTION },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:title", content: HOME_TITLE },
+      { name: "twitter:description", content: HOME_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(organizationSchema) },
+      { type: "application/ld+json", children: JSON.stringify(localBusinessSchema) },
     ],
   }),
   component: Home,
