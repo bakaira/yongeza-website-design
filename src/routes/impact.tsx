@@ -450,7 +450,7 @@ function ImpactPage() {
                 >
                   <card.icon className="h-6 w-6 text-lime" strokeWidth={1.7} />
                   <h3 className="mt-4 text-base font-bold text-white">{card.title}</h3>
-                  <p className="mt-2 text-sm leading-[1.7] text-white/55">{card.body}</p>
+                  <p className="mt-2 text-sm leading-[1.7] text-white/70">{card.body}</p>
                 </article>
               ))}
             </div>
@@ -473,7 +473,7 @@ function ImpactPage() {
                 <div key={title}>
                   <CheckCircle2 className="h-5 w-5 text-lime" />
                   <h3 className="mt-3 font-bold">{title}</h3>
-                  <p className="mt-2 text-sm leading-[1.65] text-white/55">{body}</p>
+                  <p className="mt-2 text-sm leading-[1.65] text-white/70">{body}</p>
                 </div>
               ))}
             </div>

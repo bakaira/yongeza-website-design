@@ -256,7 +256,7 @@ function Logo({ inverse = false }: { inverse?: boolean }) {
   const src = inverse ? logoDark.url : logoLight.url;
   return (
     <a href="#top" aria-label="Yongeza home" className="inline-flex items-center">
-      <img src={src} alt="Yongeza" className="h-21 w-auto sm:h-24" />
+      <img src={src} alt="Yongeza Capital logo" className="h-21 w-auto sm:h-24" />
     </a>
   );
 }
@@ -563,7 +563,7 @@ function Partnership() {
               key={item.title}
               className="group relative rounded-[20px] border border-[#E3EAE5] bg-white px-7 py-8 transition duration-200 hover:-translate-y-1 hover:border-lime hover:shadow-[0_6px_22px_rgba(23,34,27,.09)]"
             >
-              <span className="absolute right-7 top-6 text-sm font-bold text-[#C9D6CD]">
+              <span className="absolute right-7 top-6 text-sm font-bold text-[#6B7A72]">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div className="grid h-[46px] w-[46px] place-items-center rounded-xl bg-[#EBF9E3] text-eco">
@@ -635,25 +635,25 @@ function SharedInfrastructure() {
           <div className="grid lg:grid-cols-[1.05fr_.95fr] lg:items-stretch">
             <div className="p-7 sm:p-10">
               <h3 className="text-2xl font-bold">The co-location advantage</h3>
-              <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-white/50">
+              <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-white/70">
                 Indicative figures based on current network operations. Actual results vary by
                 location and OEM fleet size.
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3.5">
                 <div className="rounded-xl border border-white/10 bg-white/[.06] p-5">
-                  <div className="text-[11px] font-bold uppercase tracking-[.07em] text-white/55">
+                  <div className="text-[11px] font-bold uppercase tracking-[.07em] text-white/70">
                     Single-OEM site
                   </div>
                   <div className="mt-2 text-[2rem] font-bold">~40</div>
-                  <div className="text-xs text-white/50">avg daily swaps</div>
+                  <div className="text-xs text-white/70">avg daily swaps</div>
                 </div>
                 <div className="rounded-xl border border-lime/35 bg-lime/[.14] p-5">
                   <div className="text-[11px] font-bold uppercase tracking-[.07em] text-lime">
                     Multi-OEM site
                   </div>
                   <div className="mt-2 text-[2rem] font-bold">90+</div>
-                  <div className="text-xs text-white/50">avg daily swaps</div>
+                  <div className="text-xs text-white/70">avg daily swaps</div>
                 </div>
               </div>
 
@@ -673,7 +673,7 @@ function SharedInfrastructure() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-5 text-xs italic leading-relaxed text-white/40">
+              <p className="mt-5 text-xs italic leading-relaxed text-white/65">
                 Infrastructure costs shared. Swap revenue earned independently. Each OEM's battery
                 data and rider relationships remain entirely theirs.
               </p>
@@ -748,7 +748,7 @@ function Parallel() {
               neutral tower company stepped in to own and manage all the infrastructure — and every
               operator gained the freedom to scale faster.
             </p>
-            <p className="mt-4 text-sm leading-[1.7] text-white/55">
+            <p className="mt-4 text-sm leading-[1.7] text-white/70">
               The same structural opportunity exists in African e-mobility.{" "}
               <span className="font-semibold text-lime">
                 Yongeza is building the infrastructure layer that every OEM needs — but none should
@@ -764,7 +764,7 @@ function Parallel() {
             </div>
             {parallel.map(([telecom, mobility]) => (
               <div key={telecom} className="grid grid-cols-2 border-t border-white/10 text-sm">
-                <div className="p-4 text-white/55">{telecom}</div>
+                <div className="p-4 text-white/70">{telecom}</div>
                 <div className="p-4 font-semibold text-white">{mobility}</div>
               </div>
             ))}
@@ -803,7 +803,7 @@ function Purpose() {
                   future.
                 </p>
               </div>
-              <p className="max-w-md text-[14.5px] leading-[1.7] text-white/50">
+              <p className="max-w-md text-[14.5px] leading-[1.7] text-white/70">
                 We're building Africa's sustainable mobility future — one swap, one ride, one
                 community at a time. Our values guide how we work, who we hire, and how we serve
                 every day.
@@ -824,7 +824,7 @@ function Purpose() {
           </div>
         </div>
 
-        <div className="mt-12 text-[11px] font-bold uppercase tracking-[.13em] text-white/40">
+        <div className="mt-12 text-[11px] font-bold uppercase tracking-[.13em] text-white/65">
           Our values
         </div>
         <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
@@ -839,7 +839,7 @@ function Purpose() {
               <h3 className="mt-3.5 text-[14.5px] font-bold leading-tight text-white">
                 {value.title}
               </h3>
-              <p className="mt-2 text-[12.5px] leading-[1.6] text-white/50">{value.body}</p>
+              <p className="mt-2 text-[12.5px] leading-[1.6] text-white/70">{value.body}</p>
             </article>
           ))}
         </div>
@@ -1015,7 +1015,7 @@ function Impact() {
                 {item.value}
                 <sup className="ml-1 text-xl font-semibold text-lime">{item.suffix}</sup>
               </div>
-              <p className="mt-2.5 text-[12.5px] leading-snug text-white/55">{item.label}</p>
+              <p className="mt-2.5 text-[12.5px] leading-snug text-white/70">{item.label}</p>
               <p className="mt-1 text-[11.5px] text-lime">{item.note}</p>
             </div>
           ))}
@@ -1062,7 +1062,7 @@ function Footer() {
       <div className="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo inverse />
-          <p className="mt-4 max-w-[36ch] text-[13.5px] italic leading-[1.65] text-white/55">
+          <p className="mt-4 max-w-[36ch] text-[13.5px] italic leading-[1.65] text-white/70">
             Africa's first dedicated property manager for e-mobility swap infrastructure.
           </p>
           <div className="mt-6 flex gap-3">
@@ -1088,7 +1088,7 @@ function Footer() {
         </div>
 
         <div>
-          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/45">Company</h3>
+          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/70">Company</h3>
           <nav className="mt-4 space-y-2.5 text-sm text-white/70" aria-label="Footer navigation">
             <a href="/" className="block hover:text-lime">
               Home
@@ -1109,7 +1109,7 @@ function Footer() {
         </div>
 
         <div>
-          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/45">
+          <h3 className="text-[11px] font-bold uppercase tracking-[.1em] text-white/70">
             Get in touch
           </h3>
           <div className="mt-4 space-y-2.5 text-sm leading-[1.6] text-white/70">
@@ -1129,7 +1129,7 @@ function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-9 flex max-w-[1200px] flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-white/40">
+      <div className="mx-auto mt-9 flex max-w-[1200px] flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-white/65">
         <span>© 2026 Yongeza Capital. Driving sustainable change in urban mobility.</span>
         <span className="inline-flex items-center gap-2">
           <Layers3 className="h-4 w-4 text-lime" /> Built for Africa.
