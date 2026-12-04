@@ -232,9 +232,9 @@ const team = [
   },
   {
     name: "Eng. Nelson Tashobya",
-    role: "CCO & Co-Founder",
+    role: "Co-Founder",
     image: nelsonPhoto,
-    body: "Telecom infrastructure and power-systems specialist with 13+ years, including MTN Uganda and Ericsson. MSc Telecommunications Engineering.",
+    body: "20+ years of experience in energy and telecommunications across Africa. Prior experience from Airtel, MTN, Ericsson, American Tower Corporation and Polarium Energy AB.\nB.Sc. Electrical & M.Sc. Telecommunications and PhD Candidate (Distribution power grids)",
   },
   {
     name: "Julian R. Katembwe",
@@ -1014,7 +1014,9 @@ function Team() {
               <p className="mt-1 text-[11.5px] font-semibold uppercase tracking-[.05em] text-eco">
                 {member.role}
               </p>
-              <p className="mt-3 text-[13.5px] leading-[1.65] text-[#4A5751]">{member.body}</p>
+              <p className="mt-3 text-[13.5px] leading-[1.65] whitespace-pre-line text-[#4A5751]">
+                {member.body}
+              </p>
               <a
                 href="https://www.linkedin.com/company/yongeza-capital/"
                 target="_blank"
